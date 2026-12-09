@@ -34,6 +34,10 @@ Optional:
         - local_zone_group (optional)
     - latency_routing_policy (block):
         - region (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - weighted_routing_policy (block):
         - weight (required)
 EOT
@@ -76,6 +80,11 @@ EOT
     }))
     latency_routing_policy = optional(object({
       region = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     weighted_routing_policy = optional(object({
       weight = number

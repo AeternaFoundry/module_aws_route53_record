@@ -67,6 +67,15 @@ resource "aws_route53_record" "route53_records" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "weighted_routing_policy" {
     for_each = each.value.weighted_routing_policy != null ? [each.value.weighted_routing_policy] : []
     content {
